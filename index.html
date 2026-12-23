@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Navidad Amor • You'll Never Walk Alone</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Tipografías elegantes y cálidas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       VARIABLES Y FONDO NAVIDEÑO VIBRANTE, CÁLIDO Y LUMINOSO
+       ========================================================================= */
+    :root {
+      --gold-main: #f5c542;
+      --gold-soft: #ffe699;
+      --env-red-main: #c81424;
+      --env-red-dark: #8a0915;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+      /* Degradado navideño vivo: verde esmeralda luminoso + destellos borgoña + resplandor dorado central */
+      background:
+        radial-gradient(circle at 50% 46%, rgba(245, 197, 66, 0.28) 0%, rgba(190, 24, 48, 0.22) 32%, transparent 64%),
+        radial-gradient(circle at 12% 18%, rgba(196, 30, 58, 0.42) 0%, transparent 45%),
+        radial-gradient(circle at 88% 22%, rgba(229, 175, 55, 0.28) 0%, transparent 42%),
+        radial-gradient(circle at 18% 85%, rgba(16, 128, 92, 0.55) 0%, transparent 50%),
+        radial-gradient(circle at 85% 88%, rgba(165, 22, 42, 0.42) 0%, transparent 48%),
+        linear-gradient(160deg, #0b4a3a 0%, #0d3b32 32%, #2c1019 68%, #0a362a 100%);
+      background-attachment: fixed;
+      color: #fffaf0;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    .font-serif-letter {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Halo cálido que respira suavemente detrás del sobre rojo */
+    .ambient-glow {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: min(92vw, 560px);
+      height: min(92vw, 560px);
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(255, 210, 95, 0.32) 0%, rgba(220, 38, 62, 0.16) 42%, transparent 72%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      animation: breatheGlow 5s ease-in-out infinite alternate;
+    }
+
+    @keyframes breatheGlow {
+      0% { transform: translate(-50%, -50%) scale(0.92); opacity: 0.72; }
+      100% { transform: translate(-50%, -50%) scale(1.12); opacity: 1; }
+    }
+
+    /* Canvas de nieve continua y explosión mágica */
+    #snowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    #burstCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 45;
+    }
+
+    /* =========================================================================
+       GUIRNALDA DE LUCES NAVIDEÑAS CÁLIDAS Y BRILLANTES
+       ========================================================================= */
+    .garland-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 68px;
+      pointer-events: none;
+      z-index: 20;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding: 0 6px;
+    }
+
+    .garland-wire {
+      position: fixed;
+      top: -16px;
+      left: -4%;
+      width: 108%;
+      height: 46px;
+      border-bottom: 3px solid rgba(25, 58, 42, 0.95);
+      border-radius: 50%;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+      z-index: 19;
+    }
+
+    .light-bulb {
+      position: relative;
+      width: 12px;
+      height: 17px;
+      border-radius: 50% 50% 48% 48%;
+      margin-top: 18px;
+      transform-origin: top center;
+      animation: twinkle 2s infinite ease-in-out alternate;
+    }
+
+    .light-bulb::before {
+      content: '';
+      position: absolute;
+      top: -5px;
+      left: 2.5px;
+      width: 7px;
+      height: 5px;
+      background: #1f3d2f;
+      border-radius: 2px;
+    }
+
+    .light-gold {
+      background: #ffe169;
+      box-shadow: 0 0 12px #ffd043, 0 0 26px rgba(255, 208, 67, 0.85);
+    }
+
+    .light-red {
+      background: #ff3b56;
+      box-shadow: 0 0 12px #ff2e43, 0 0 26px rgba(255, 46, 67, 0.85);
+    }
+
+    .light-warm {
+      background: #fff6cc;
+      box-shadow: 0 0 12px #ffeb99, 0 0 24px rgba(255, 235, 153, 0.9);
+    }
+
+    .light-green {
+      background: #34d399;
+      box-shadow: 0 0 12px #10b981, 0 0 24px rgba(16, 185, 129, 0.85);
+    }
+
+    .light-bulb:nth-child(even) {
+      animation-duration: 1.6s;
+      animation-delay: 0.4s;
+    }
+
+    .light-bulb:nth-child(3n) {
+      animation-duration: 2.4s;
+      animation-delay: 0.9s;
+      margin-top: 23px;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.45; filter: brightness(0.8); transform: scale(0.92); }
+      50% { opacity: 1; filter: brightness(1.4); transform: scale(1.1); }
+      100% { opacity: 0.75; filter: brightness(1.05); transform: scale(1); }
+    }
+
+    /* =========================================================================
+       ESFERAS COLGANTES Y DESTELLOS BOKEH
+       ========================================================================= */
+    .ornament-swing {
+      transform-origin: top center;
+      animation: swingOrnament 4.5s ease-in-out infinite alternate;
+    }
+
+    .ornament-swing-slow {
+      transform-origin: top center;
+      animation: swingOrnament 5.8s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes swingOrnament {
+      0% { transform: rotate(-4.5deg); }
+      100% { transform: rotate(4.5deg); }
+    }
+
+    .bokeh-orb {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 2;
+      filter: blur(2px);
+      animation: bokehPulse 4s infinite ease-in-out alternate;
+    }
+
+    @keyframes bokehPulse {
+      0% { opacity: 0.15; transform: scale(0.85); }
+      100% { opacity: 0.42; transform: scale(1.15); }
+    }
+
+    .sparkle-star {
+      position: fixed;
+      pointer-events: none;
+      z-index: 2;
+      color: #fde68a;
+      text-shadow: 0 0 10px #f59e0b, 0 0 18px rgba(253, 224, 71, 0.8);
+      animation: starTwinkle 2.8s infinite ease-in-out;
+    }
+
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.65) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.25) rotate(18deg); }
+    }
+
+    /* =========================================================================
+       LUCECITAS DE LOS ARBOLITOS
+       ========================================================================= */
+    .tree-light {
+      animation: treeBlink 1.8s infinite ease-in-out alternate;
+    }
+    .tree-light:nth-child(even) {
+      animation-delay: 0.7s;
+      animation-duration: 2.3s;
+    }
+    @keyframes treeBlink {
+      0% { opacity: 0.35; }
+      100% { opacity: 1; }
+    }
+
+    /* =========================================================================
+       SOBRE ROJO INTERACTIVO 3D
+       ========================================================================= */
+    .envelope-stage {
+      perspective: 1200px;
+      z-index: 10;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: min(88vw, 410px);
+      height: min(58vw, 270px);
+      cursor: pointer;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+      filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 26px rgba(245, 197, 66, 0.22));
+    }
+
+    .envelope-wrapper:hover {
+      transform: translateY(-6px) scale(1.018);
+      filter: drop-shadow(0 28px 44px rgba(0, 0, 0, 0.62)) drop-shadow(0 0 34px rgba(245, 197, 66, 0.38));
+    }
+
+    .envelope-wrapper.opened {
+      transform: translateY(24px) scale(0.96);
+    }
+
+    .env-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #a80d1b 0%, #6f0710 100%);
+      border-radius: 10px;
+      border: 1.5px solid rgba(245, 197, 66, 0.55);
+      overflow: hidden;
+    }
+
+    .env-inner-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 25%, rgba(255, 224, 130, 0.7) 0%, rgba(200, 20, 36, 0.15) 60%, transparent 100%);
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .envelope-wrapper.opened .env-inner-glow {
+      opacity: 1;
+    }
+
+    .env-letter-preview {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      bottom: 8%;
+      height: 82%;
+      background: linear-gradient(180deg, #fffdf7 0%, #f7edd6 100%);
+      border-radius: 6px;
+      border: 1px solid #d4af37;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+      z-index: 2;
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.28s, opacity 0.6s ease 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .envelope-wrapper.opened .env-letter-preview {
+      transform: translateY(-68%);
+    }
+
+    .env-front-left {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      background: linear-gradient(135deg, #d11727 0%, #9f0e1b 100%);
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+      border-radius: 10px 0 0 10px;
+      pointer-events: none;
+    }
+
+    .env-front-right {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      background: linear-gradient(225deg, #c71424 0%, #940c18 100%);
+      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+      border-radius: 0 10px 10px 0;
+      pointer-events: none;
+    }
+
+    .env-front-bottom {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      background: linear-gradient(0deg, #980c18 0%, #d41a2b 100%);
+      clip-path: polygon(0 100%, 50% 44%, 100% 100%);
+      border-radius: 0 0 10px 10px;
+      border-top: 1px solid rgba(245, 197, 66, 0.4);
+      pointer-events: none;
+    }
+
+    .env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      z-index: 6;
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      transition: transform 0.78s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s 0.35s;
+    }
+
+    .env-flap-outer {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #e02030 0%, #a8101e 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-radius: 10px 10px 0 0;
+      filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.35));
+    }
+
+    .env-gold-border {
+      position: absolute;
+      inset: 0;
+      border-radius: 10px;
+      border: 1.5px solid rgba(245, 197, 66, 0.65);
+      pointer-events: none;
+      z-index: 7;
+    }
+
+    .envelope-wrapper.opened .env-flap {
+      transform: rotateX(176deg);
+      z-index: 1;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      z-index: 8;
+      background: radial-gradient(circle at 32% 28%, #ffefad 0%, #e0ab2f 55%, #996d10 100%);
+      box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.48),
+        inset 0 2px 6px rgba(255, 252, 224, 0.85),
+        inset 0 -4px 8px rgba(105, 69, 4, 0.65);
+      border: 2px solid #fae18c;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #4f3103;
+      transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: sealPulse 2.6s infinite ease-in-out;
+    }
+
+    .wax-seal::after {
+      content: '';
+      position: absolute;
+      inset: 5px;
+      border-radius: 50%;
+      border: 1px dashed rgba(79, 49, 3, 0.48);
+    }
+
+    .envelope-wrapper.opened .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(1.35) rotate(12deg);
+      pointer-events: none;
+    }
+
+    @keyframes sealPulse {
+      0%, 100% { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.48), 0 0 0 0 rgba(245, 197, 66, 0.55); }
+      50% { box-shadow: 0 6px 22px rgba(0, 0, 0, 0.48), 0 0 0 14px rgba(245, 197, 66, 0); }
+    }
+
+    /* =========================================================================
+       MODAL DE LECTURA DE LA CARTA (PERGAMINO ELEGANTE)
+       ========================================================================= */
+    .letter-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 20, 18, 0.78);
+      backdrop-filter: blur(6px);
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.55s ease;
+    }
+
+    .letter-backdrop.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .letter-paper {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      max-height: 86vh;
+      background:
+        radial-gradient(circle at top left, rgba(245, 197, 66, 0.14), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(190, 24, 48, 0.1), transparent 35%),
+        linear-gradient(180deg, #fffdf8 0%, #f8f0dd 100%);
+      color: #2d2219;
+      border-radius: 14px;
+      border: 2px solid #d4af37;
+      box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.65),
+        inset 0 0 0 6px rgba(212, 175, 55, 0.18),
+        inset 0 0 30px rgba(139, 98, 39, 0.08);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateY(36px) scale(0.94);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .letter-backdrop.visible .letter-paper {
+      transform: translateY(0) scale(1);
+    }
+
+    .letter-scroll {
+      overflow-y: auto;
+      padding: 28px 26px 32px;
+      scrollbar-width: thin;
+      scrollbar-color: #c7a24b #f4e8cd;
+    }
+
+    @media (min-width: 640px) {
+      .letter-scroll {
+        padding: 40px 48px 42px;
+      }
+    }
+
+    .letter-scroll::-webkit-scrollbar {
+      width: 7px;
+    }
+    .letter-scroll::-webkit-scrollbar-track {
+      background: #f4e8cd;
+    }
+    .letter-scroll::-webkit-scrollbar-thumb {
+      background-color: #c7a24b;
+      border-radius: 999px;
+    }
+
+    .letter-body-text {
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      line-height: 1.85;
+      font-size: 1.22rem;
+    }
+
+    /* Toast de notificación */
+    .toast-msg {
+      position: fixed;
+      top: 78px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      background: rgba(65, 12, 22, 0.95);
+      border: 1px solid rgba(245, 197, 66, 0.7);
+      color: #ffea9f;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.35s ease;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      text-align: center;
+      max-width: 92vw;
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen select-none">
+
+  <!-- HALO CÁLIDO DETRÁS DEL SOBRE -->
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- BOKEH Y ESTRELLITAS DORADAS DE FONDO -->
+  <div id="bgDecorations" aria-hidden="true"></div>
+
+  <!-- CANVAS: Nieve de fondo continua -->
+  <canvas id="snowCanvas"></canvas>
+
+  <!-- CANVAS: Explosión de nieve y brillitos al abrir el sobre -->
+  <canvas id="burstCanvas"></canvas>
+
+  <!-- RAMAS DE PINO EN LAS ESQUINAS SUPERIORES -->
+  <div class="fixed top-0 left-0 z-15 pointer-events-none opacity-90" aria-hidden="true">
+    <svg width="150" height="80" viewBox="0 0 150 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M-10 -5 Q35 45 140 5 Q80 25 20 65 Q-5 35 -10 -5 Z" fill="#0f5132" opacity="0.9"/>
+      <path d="M-10 -5 Q55 30 120 12 Q60 18 10 42 Z" fill="#198754" opacity="0.75"/>
+      <circle cx="28" cy="24" r="4.5" fill="#dc2626"/>
+      <circle cx="36" cy="20" r="3.5" fill="#ef4444"/>
+      <circle cx="72" cy="18" r="4" fill="#facc15"/>
+    </svg>
+  </div>
+  <div class="fixed top-0 right-0 z-15 pointer-events-none opacity-90 transform -scale-x-100" aria-hidden="true">
+    <svg width="150" height="80" viewBox="0 0 150 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M-10 -5 Q35 45 140 5 Q80 25 20 65 Q-5 35 -10 -5 Z" fill="#0f5132" opacity="0.9"/>
+      <path d="M-10 -5 Q55 30 120 12 Q60 18 10 42 Z" fill="#198754" opacity="0.75"/>
+      <circle cx="28" cy="24" r="4.5" fill="#dc2626"/>
+      <circle cx="36" cy="20" r="3.5" fill="#ef4444"/>
+      <circle cx="72" cy="18" r="4" fill="#facc15"/>
+    </svg>
+  </div>
+
+  <!-- GUIRNALDA DE LUCES SUPERIOR -->
+  <div class="garland-wire" aria-hidden="true"></div>
+  <div id="garlandLights" class="garland-container" aria-hidden="true"></div>
+
+  <!-- ESFERAS NAVIDEÑAS COLGANTES (Izquierda y Derecha) -->
+  <div class="fixed top-0 left-3 sm:left-10 z-10 pointer-events-none flex gap-3 sm:gap-5" aria-hidden="true">
+    <div class="ornament-swing flex flex-col items-center">
+      <div class="w-[1.5px] h-14 sm:h-24 bg-gradient-to-b from-amber-300/80 to-amber-400"></div>
+      <div class="w-3 h-2 bg-amber-300 rounded-t-sm"></div>
+      <div class="w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-red-400 via-red-600 to-red-950 shadow-[0_0_22px_rgba(239,68,68,0.65)] border border-amber-300/40 relative">
+        <div class="w-3 h-3 bg-white/50 rounded-full blur-[1px] absolute top-1.5 left-2"></div>
+      </div>
+    </div>
+    <div class="ornament-swing-slow flex flex-col items-center">
+      <div class="w-[1.5px] h-24 sm:h-36 bg-gradient-to-b from-amber-200/80 to-amber-400"></div>
+      <div class="w-2.5 h-2 bg-amber-300 rounded-t-sm"></div>
+      <div class="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-gradient-to-br from-amber-100 via-amber-400 to-amber-800 shadow-[0_0_22px_rgba(251,191,36,0.65)] border border-amber-200/50 relative">
+        <div class="w-2 h-2 bg-white/60 rounded-full blur-[1px] absolute top-1 left-1.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fixed top-0 right-3 sm:right-10 z-10 pointer-events-none flex gap-3 sm:gap-5" aria-hidden="true">
+    <div class="ornament-swing-slow flex flex-col items-center">
+      <div class="w-[1.5px] h-24 sm:h-36 bg-gradient-to-b from-amber-200/80 to-amber-400"></div>
+      <div class="w-2.5 h-2 bg-amber-300 rounded-t-sm"></div>
+      <div class="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-gradient-to-br from-amber-100 via-amber-400 to-amber-800 shadow-[0_0_22px_rgba(251,191,36,0.65)] border border-amber-200/50 relative">
+        <div class="w-2 h-2 bg-white/60 rounded-full blur-[1px] absolute top-1 left-1.5"></div>
+      </div>
+    </div>
+    <div class="ornament-swing flex flex-col items-center">
+      <div class="w-[1.5px] h-14 sm:h-24 bg-gradient-to-b from-amber-300/80 to-amber-400"></div>
+      <div class="w-3 h-2 bg-amber-300 rounded-t-sm"></div>
+      <div class="w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-red-400 via-red-600 to-red-950 shadow-[0_0_22px_rgba(239,68,68,0.65)] border border-amber-300/40 relative">
+        <div class="w-3 h-3 bg-white/50 rounded-full blur-[1px] absolute top-1.5 left-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ARBOLITOS DE NAVIDAD LUMINOSOS EN LAS ESQUINAS INFERIORES (visibles también en móvil) -->
+  <div class="fixed bottom-0 -left-4 sm:left-0 z-10 pointer-events-none opacity-95" aria-hidden="true">
+    <svg class="w-36 h-44 sm:w-52 sm:h-60" viewBox="0 0 160 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="75,20 35,85 115,85" fill="#157347"/>
+      <polygon points="75,55 25,125 125,125" fill="#11613c"/>
+      <polygon points="75,90 15,175 135,175" fill="#0d4e30"/>
+      <rect x="65" y="175" width="20" height="15" fill="#5c361a"/>
+      <!-- Estrella brillante -->
+      <path d="M75 4 L79 14 L90 14 L81 21 L84 31 L75 25 L66 31 L69 21 L60 14 L71 14 Z" fill="#fde047"/>
+      <!-- Lucecitas y esferas -->
+      <circle class="tree-light" cx="62" cy="68" r="4.5" fill="#ff3b56"/>
+      <circle class="tree-light" cx="88" cy="75" r="4" fill="#fde047"/>
+      <circle class="tree-light" cx="52" cy="110" r="5" fill="#fde047"/>
+      <circle class="tree-light" cx="96" cy="108" r="4.5" fill="#ff3b56"/>
+      <circle class="tree-light" cx="72" cy="136" r="5" fill="#fff3b0"/>
+      <circle class="tree-light" cx="42" cy="156" r="4.5" fill="#fde047"/>
+      <circle class="tree-light" cx="105" cy="154" r="5" fill="#ff3b56"/>
+    </svg>
+  </div>
+
+  <div class="fixed bottom-0 -right-4 sm:right-0 z-10 pointer-events-none opacity-95 transform -scale-x-100" aria-hidden="true">
+    <svg class="w-36 h-44 sm:w-52 sm:h-60" viewBox="0 0 160 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="75,20 35,85 115,85" fill="#157347"/>
+      <polygon points="75,55 25,125 125,125" fill="#11613c"/>
+      <polygon points="75,90 15,175 135,175" fill="#0d4e30"/>
+      <rect x="65" y="175" width="20" height="15" fill="#5c361a"/>
+      <path d="M75 4 L79 14 L90 14 L81 21 L84 31 L75 25 L66 31 L69 21 L60 14 L71 14 Z" fill="#fde047"/>
+      <circle class="tree-light" cx="62" cy="68" r="4.5" fill="#fde047"/>
+      <circle class="tree-light" cx="88" cy="75" r="4" fill="#ff3b56"/>
+      <circle class="tree-light" cx="52" cy="110" r="5" fill="#ff3b56"/>
+      <circle class="tree-light" cx="96" cy="108" r="4.5" fill="#fde047"/>
+      <circle class="tree-light" cx="72" cy="136" r="5" fill="#ff3b56"/>
+      <circle class="tree-light" cx="42" cy="156" r="4.5" fill="#fff3b0"/>
+      <circle class="tree-light" cx="105" cy="154" r="5" fill="#fde047"/>
+    </svg>
+  </div>
+
+  <!-- BOTÓN DISCRETO PARA EDITAR LA CARTA -->
+  <button
+    id="openEditorBtn"
+    class="fixed top-12 right-3 sm:right-6 z-30 flex items-center gap-2 px-4 py-2 rounded-full bg-red-900/85 hover:bg-red-800/95 border border-amber-300/65 text-amber-100 text-xs sm:text-sm font-medium backdrop-blur-md shadow-[0_6px_18px_rgba(0,0,0,0.4)] transition-all active:scale-95"
+    title="Editar mensaje y música"
+  >
+    <span>✏️</span>
+    <span>Editar carta</span>
+  </button>
+
+  <!-- CONTENIDO PRINCIPAL: TÍTULO + SOBRE ROJO -->
+  <main class="relative z-10 flex flex-col items-center justify-center px-4 py-20 sm:py-12 w-full max-w-2xl text-center">
+    <p class="text-amber-300 tracking-[0.24em] uppercase text-xs sm:text-sm font-semibold mb-2 drop-shadow-[0_2px_10px_rgba(245,197,66,0.6)]">
+      ✦ FELIZ NAVIDAD AMOR ✦
+    </p>
+    <h1 class="font-script text-4xl sm:text-6xl text-white drop-shadow-[0_3px_18px_rgba(245,197,66,0.65)] mb-2 leading-tight px-2">
+      Nuestros corazones están unidos
+    </h1>
+    <p class="text-base sm:text-lg text-amber-100/95 italic font-serif-letter mb-9 sm:mb-11 drop-shadow">
+      "You'll Never Walk Alone"
+    </p>
+
+    <!-- SOBRE ROJO INTERACTIVO -->
+    <div class="envelope-stage">
+      <div id="envelope" class="envelope-wrapper" role="button" tabindex="0" aria-label="Abrir sobre rojo de Navidad">
+        <div class="env-back">
+          <div class="env-inner-glow"></div>
+        </div>
+
+        <!-- Hoja que asoma al abrir -->
+        <div class="env-letter-preview">
+          <span class="text-red-800/75 text-[10px] tracking-[0.2em] uppercase mb-1">Feliz Navidad Amor</span>
+          <div class="font-script text-2xl sm:text-3xl text-red-900 leading-tight" id="previewRecipient">
+            Nuestros corazones están unidos
+          </div>
+          <div class="w-16 h-[1px] bg-amber-500/70 my-2"></div>
+          <span class="text-[11px] text-amber-900/80 italic font-serif-letter">You'll Never Walk Alone</span>
+        </div>
+
+        <!-- Pliegues frontales -->
+        <div class="env-front-left"></div>
+        <div class="env-front-right"></div>
+        <div class="env-front-bottom"></div>
+
+        <!-- Solapa superior -->
+        <div class="env-flap">
+          <div class="env-flap-outer"></div>
+        </div>
+
+        <!-- Borde dorado -->
+        <div class="env-gold-border"></div>
+
+        <!-- Sello de lacre dorado -->
+        <div class="wax-seal">
+          <span class="text-lg leading-none">❄</span>
+          <span class="text-[10px] font-bold tracking-widest uppercase mt-0.5">Ábreme</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEXTO GUÍA -->
+    <p id="guideText" class="mt-8 text-amber-100 text-sm sm:text-base flex items-center gap-2 drop-shadow animate-pulse">
+      <span>Toca el sobre rojo para abrir tu carta</span>
+      <span>✨</span>
+    </p>
+  </main>
+
+  <!-- REPRODUCTOR DE MÚSICA FLOTANTE -->
+  <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 w-[94vw] max-w-md bg-gradient-to-r from-[#4f0812]/95 via-[#730d1c]/95 to-[#4f0812]/95 border border-amber-300/65 rounded-2xl shadow-[0_14px_38px_rgba(0,0,0,0.65)] backdrop-blur-md p-3">
+    <div class="flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-full bg-amber-400/25 border border-amber-300/70 flex items-center justify-center text-amber-200 shrink-0 text-lg shadow-inner">
+          ♫
+        </div>
+        <div class="min-w-0 text-left">
+          <p class="text-[10px] uppercase tracking-widest text-amber-300 font-semibold leading-tight">
+            ♫ NUESTRA CANCIÓN
+          </p>
+          <p class="text-sm sm:text-base font-medium text-amber-50 truncate">
+            Siempre juntos tesoro mío
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="playMusicBtn"
+          class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-red-950 font-semibold text-xs sm:text-sm transition-all active:scale-95 shadow-md"
+        >
+          ▶ Reproducir
+        </button>
+      </div>
+    </div>
+
+    <!-- Contenedor desplegable del reproductor YouTube / Audio local -->
+    <div id="musicPlayerBox" class="hidden mt-3 pt-3 border-t border-amber-300/30">
+      <div id="localAudioContainer" class="hidden">
+        <audio id="localAudio" controls class="w-full h-9 rounded-lg"></audio>
+      </div>
+      <div id="youtubeContainer" class="rounded-xl overflow-hidden bg-black/60 border border-amber-300/35 aspect-video">
+        <iframe
+          id="ytIframe"
+          class="w-full h-full"
+          src=""
+          title="Siempre juntos tesoro mío - You'll Never Walk Alone"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <div class="flex justify-end mt-2">
+        <button id="hidePlayerBtn" class="text-[11px] text-amber-200/85 hover:text-amber-100 underline">
+          Ocultar reproductor
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL DE LECTURA DE LA CARTA
+       ========================================================================= -->
+  <div id="letterModal" class="letter-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <article class="letter-paper">
+      <div class="flex items-center justify-between px-5 sm:px-8 py-4 border-b border-amber-600/25 bg-[#f7ecd5]/85">
+        <span class="text-xs uppercase tracking-[0.2em] text-red-800 font-semibold">
+          ✦ Feliz Navidad Amor ✦
+        </span>
+        <button
+          id="closeLetterBtn"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-red-900 hover:bg-red-800 text-amber-100 text-xs font-medium transition-all active:scale-95"
+        >
+          <span>Cerrar sobre</span>
+          <span>✕</span>
+        </button>
+      </div>
+
+      <div class="letter-scroll select-text">
+        <div class="text-center mb-6">
+          <p class="text-amber-700/85 text-xs tracking-[0.22em] uppercase mb-2">
+            Con todo mi corazón
+          </p>
+          <h2 id="modalTitle" class="font-script text-4xl sm:text-5xl text-red-900 leading-tight">
+            Nuestros corazones están unidos
+          </h2>
+          <div class="w-24 h-[1.5px] bg-gradient-to-r from-transparent via-amber-500 to-transparent mx-auto mt-3"></div>
+        </div>
+
+        <div id="letterBodyDisplay" class="letter-body-text font-serif-letter text-[#2c2118]"></div>
+
+        <div class="mt-10 pt-6 border-t border-amber-600/20 text-right">
+          <p id="letterSignatureDisplay" class="font-script text-3xl sm:text-4xl text-red-900">
+            Con todo mi amor
+          </p>
+        </div>
+
+        <div class="mt-8 text-center">
+          <p class="inline-block px-4 py-1.5 rounded-full bg-red-900/10 border border-red-900/20 text-red-900 text-xs sm:text-sm italic font-serif-letter">
+            ♥ Walk on, with hope in your heart — You'll Never Walk Alone ♥
+          </p>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- =========================================================================
+       MODAL EDITOR DE LA CARTA (SIN LÍMITE DE CARACTERES)
+       ========================================================================= -->
+  <div id="editorModal" class="letter-backdrop" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+    <div class="w-full max-w-2xl max-h-[90vh] bg-[#0e3229] border border-amber-300/60 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-amber-50">
+      <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-amber-300/25 bg-red-950/75">
+        <h3 id="editorTitle" class="text-base sm:text-lg font-semibold text-amber-200 flex items-center gap-2">
+          <span>✏️</span>
+          <span>Personaliza tu carta de Navidad</span>
+        </h3>
+        <button id="closeEditorBtn" class="text-amber-200/80 hover:text-white text-xl leading-none px-2">✕</button>
+      </div>
+
+      <div class="overflow-y-auto p-5 sm:p-6 space-y-5">
+        <div>
+          <label for="inputRecipient" class="block text-xs uppercase tracking-wider text-amber-300 mb-1.5 font-medium">
+            Título dentro de la carta
+          </label>
+          <input
+            id="inputRecipient"
+            type="text"
+            class="w-full rounded-xl bg-black/30 border border-amber-300/40 focus:border-amber-300 focus:outline-none px-4 py-2.5 text-amber-50 placeholder-amber-200/40"
+            placeholder="Ej: Nuestros corazones están unidos"
+          />
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="inputBody" class="block text-xs uppercase tracking-wider text-amber-300 font-medium">
+              Tu carta (sin límite de letras)
+            </label>
+            <span id="charCount" class="text-[11px] text-emerald-200/80">0 caracteres</span>
+          </div>
+          <textarea
+            id="inputBody"
+            rows="10"
+            class="w-full rounded-xl bg-black/30 border border-amber-300/40 focus:border-amber-300 focus:outline-none px-4 py-3 text-amber-50 placeholder-amber-200/40 leading-relaxed resize-y"
+            placeholder="Escribe aquí todo lo que sientes... No hay mínimo ni máximo de palabras."
+          ></textarea>
+          <p class="text-[11px] text-emerald-100/75 mt-1">
+            Todos los párrafos y saltos de línea se conservan tal como los escribas. Se guarda automáticamente en tu navegador.
+          </p>
+        </div>
+
+        <div>
+          <label for="inputSignature" class="block text-xs uppercase tracking-wider text-amber-300 mb-1.5 font-medium">
+            Firma
+          </label>
+          <input
+            id="inputSignature"
+            type="text"
+            class="w-full rounded-xl bg-black/30 border border-amber-300/40 focus:border-amber-300 focus:outline-none px-4 py-2.5 text-amber-50 placeholder-amber-200/40"
+            placeholder="Ej: Con todo mi amor"
+          />
+        </div>
+
+        <div class="p-4 rounded-xl bg-red-950/45 border border-amber-300/30 space-y-3">
+          <p class="text-xs uppercase tracking-wider text-amber-300 font-semibold">
+            ♫ Música: Siempre juntos tesoro mío
+          </p>
+          <div>
+            <label for="inputYoutube" class="block text-xs text-emerald-100/90 mb-1">
+              Enlace de YouTube (opcional, ya trae el himno del Liverpool listo)
+            </label>
+            <input
+              id="inputYoutube"
+              type="text"
+              class="w-full rounded-lg bg-black/30 border border-amber-300/35 focus:border-amber-300 focus:outline-none px-3 py-2 text-sm text-amber-50 placeholder-amber-200/40"
+              placeholder="https://www.youtube.com/watch?v=Go-jJlGd1so"
+            />
+          </div>
+          <div>
+            <label for="inputAudioFile" class="block text-xs text-emerald-100/90 mb-1">
+              O sube un archivo MP3 propio (para reproducción directa al abrir el sobre)
+            </label>
+            <input
+              id="inputAudioFile"
+              type="file"
+              accept="audio/*"
+              class="w-full text-xs text-amber-200 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-amber-400 file:text-red-950 file:font-semibold hover:file:bg-amber-300 cursor-pointer"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-3 px-5 sm:px-6 py-4 border-t border-amber-300/25 bg-black/20">
+        <button id="saveEditorBtn" class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-red-950 font-semibold text-sm transition-all active:scale-95 shadow-lg">
+          Guardar cambios ✓
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICACIÓN SUTIL (TOAST) -->
+  <div id="toast" class="toast-msg"></div>
+
+  <script>
+    /* =========================================================================
+       CONFIGURACIÓN Y ESTADO INICIAL
+       ========================================================================= */
+    const STORAGE_KEY = 'navidad_ynwa_carta_v2';
+    const DEFAULT_YT_URL = 'https://www.youtube.com/watch?v=Go-jJlGd1so';
+
+    const DEFAULT_DATA = {
+      recipient: 'Nuestros corazones están unidos',
+      body: `En esta Navidad quería regalarte algo distinto, un pedacito de mí guardado en este sobre rojo que tanto te gusta.\n\nGracias por estar a mi lado en cada momento, por tu risa, por tu compañía y por hacer que los días difíciles se sientan mucho más livianos. Hay frases que se vuelven parte de nuestra historia, y para nosotros siempre será la misma: You'll Never Walk Alone.\n\nNunca estarás solo, porque siempre nos tenemos el uno al otro. Que esta Navidad te abrace con la misma calidez que tú me regalas cada día.\n\n(Puedes editar todo este mensaje haciendo clic en el botón "✏️ Editar carta" en la esquina superior derecha y escribir tanto como quieras, sin ningún límite.)`,
+      signature: 'Con todo mi amor',
+      youtubeUrl: DEFAULT_YT_URL
+    };
+
+    let letterData = loadLetterData();
+    let localAudioObjectUrl = null;
+    let isEnvelopeOpen = false;
+
+    /* =========================================================================
+       REFERENCIAS DEL DOM
+       ========================================================================= */
+    const envelopeEl = document.getElementById('envelope');
+    const guideText = document.getElementById('guideText');
+    const previewRecipient = document.getElementById('previewRecipient');
+
+    const letterModal = document.getElementById('letterModal');
+    const closeLetterBtn = document.getElementById('closeLetterBtn');
+    const modalTitle = document.getElementById('modalTitle');
+    const letterBodyDisplay = document.getElementById('letterBodyDisplay');
+    const letterSignatureDisplay = document.getElementById('letterSignatureDisplay');
+
+    const editorModal = document.getElementById('editorModal');
+    const openEditorBtn = document.getElementById('openEditorBtn');
+    const closeEditorBtn = document.getElementById('closeEditorBtn');
+    const saveEditorBtn = document.getElementById('saveEditorBtn');
+    const inputRecipient = document.getElementById('inputRecipient');
+    const inputBody = document.getElementById('inputBody');
+    const inputSignature = document.getElementById('inputSignature');
+    const inputYoutube = document.getElementById('inputYoutube');
+    const inputAudioFile = document.getElementById('inputAudioFile');
+    const charCount = document.getElementById('charCount');
+
+    const playMusicBtn = document.getElementById('playMusicBtn');
+    const hidePlayerBtn = document.getElementById('hidePlayerBtn');
+    const musicPlayerBox = document.getElementById('musicPlayerBox');
+    const localAudioContainer = document.getElementById('localAudioContainer');
+    const localAudio = document.getElementById('localAudio');
+    const youtubeContainer = document.getElementById('youtubeContainer');
+    const ytIframe = document.getElementById('ytIframe');
+    const toastEl = document.getElementById('toast');
+
+    /* =========================================================================
+       LOCAL STORAGE Y RENDERIZADO
+       ========================================================================= */
+    function loadLetterData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          return { ...DEFAULT_DATA, ...JSON.parse(saved) };
+        }
+      } catch (e) {
+        console.warn('No se pudo leer localStorage:', e);
+      }
+      return { ...DEFAULT_DATA };
+    }
+
+    function saveLetterData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(letterData));
+      } catch (e) {
+        console.warn('No se pudo guardar en localStorage:', e);
+      }
+    }
+
+    function renderLetterContent() {
+      previewRecipient.textContent = letterData.recipient || 'Nuestros corazones están unidos';
+      modalTitle.textContent = letterData.recipient || 'Nuestros corazones están unidos';
+      letterBodyDisplay.textContent = letterData.body || '';
+      letterSignatureDisplay.textContent = letterData.signature || '';
+    }
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        toastEl.classList.remove('show');
+      }, 3200);
+    }
+
+    /* =========================================================================
+       LUCES NAVIDEÑAS, BOKEH CÁLIDO Y ESTRELLITAS
+       ========================================================================= */
+    function createFestiveDecorations() {
+      const garland = document.getElementById('garlandLights');
+      const colors = ['light-gold', 'light-red', 'light-warm', 'light-green'];
+      const bulbCount = window.innerWidth < 640 ? 12 : 24;
+
+      garland.innerHTML = '';
+      for (let i = 0; i < bulbCount; i++) {
+        const bulb = document.createElement('div');
+        bulb.className = `light-bulb ${colors[i % colors.length]}`;
+        bulb.style.animationDelay = `${(i * 0.18).toFixed(2)}s`;
+        garland.appendChild(bulb);
+      }
+
+      const bgDecor = document.getElementById('bgDecorations');
+      bgDecor.innerHTML = '';
+
+      // Círculos bokeh cálidos
+      const bokehColors = [
+        'rgba(255, 215, 100, 0.35)',
+        'rgba(239, 68, 68, 0.25)',
+        'rgba(52, 211, 153, 0.24)',
+        'rgba(254, 240, 138, 0.3)'
+      ];
+      for (let i = 0; i < 12; i++) {
+        const orb = document.createElement('div');
+        const size = 28 + Math.random() * 54;
+        orb.className = 'bokeh-orb';
+        orb.style.width = `${size}px`;
+        orb.style.height = `${size}px`;
+        orb.style.left = `${Math.random() * 94}%`;
+        orb.style.top = `${Math.random() * 88}%`;
+        orb.style.background = bokehColors[i % bokehColors.length];
+        orb.style.animationDelay = `${(Math.random() * 3).toFixed(2)}s`;
+        bgDecor.appendChild(orb);
+      }
+
+      // Estrellitas doradas parpadeantes
+      for (let i = 0; i < 18; i++) {
+        const star = document.createElement('div');
+        star.className = 'sparkle-star';
+        star.textContent = i % 2 === 0 ? '✦' : '✧';
+        star.style.fontSize = `${10 + Math.random() * 12}px`;
+        star.style.left = `${Math.random() * 94 + 2}%`;
+        star.style.top = `${Math.random() * 84 + 6}%`;
+        star.style.animationDelay = `${(Math.random() * 3).toFixed(2)}s`;
+        bgDecor.appendChild(star);
+      }
+    }
+
+    /* =========================================================================
+       NIEVE CONTINUA Y RÁFAGA DE COPOS DESDE EL SOBRE
+       ========================================================================= */
+    const snowCanvas = document.getElementById('snowCanvas');
+    const snowCtx = snowCanvas.getContext('2d');
+    const burstCanvas = document.getElementById('burstCanvas');
+    const burstCtx = burstCanvas.getContext('2d');
+
+    let snowflakes = [];
+    let burstParticles = [];
+
+    function resizeCanvases() {
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
+      burstCanvas.width = window.innerWidth;
+      burstCanvas.height = window.innerHeight;
+    }
+
+    function initSnow() {
+      const count = window.innerWidth < 640 ? 60 : 105;
+      snowflakes = Array.from({ length: count }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: Math.random() * 2.8 + 1,
+        vy: Math.random() * 0.9 + 0.35,
+        vx: (Math.random() - 0.5) * 0.45,
+        opacity: Math.random() * 0.7 + 0.25,
+        swayOffset: Math.random() * Math.PI * 2
+      }));
+    }
+
+    function triggerEnvelopeBurst() {
+      const rect = envelopeEl.getBoundingClientRect();
+      const originX = rect.left + rect.width / 2;
+      const originY = rect.top + rect.height * 0.38;
+
+      const total = 100;
+      for (let i = 0; i < total; i++) {
+        const angle = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.15;
+        const speed = 3.2 + Math.random() * 8;
+        const isGold = Math.random() < 0.42;
+        burstParticles.push({
+          x: originX + (Math.random() - 0.5) * 60,
+          y: originY + (Math.random() - 0.5) * 14,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.2,
+          gravity: isGold ? 0.08 : 0.055,
+          r: isGold ? Math.random() * 3.2 + 1.5 : Math.random() * 4.2 + 1.8,
+          alpha: 1,
+          decay: 0.0055 + Math.random() * 0.006,
+          color: isGold ? '#fde047' : '#ffffff',
+          glow: isGold
+        });
+      }
+    }
+
+    function animateParticles(time) {
+      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      for (const f of snowflakes) {
+        f.y += f.vy;
+        f.x += f.vx + Math.sin(time * 0.001 + f.swayOffset) * 0.25;
+
+        if (f.y > snowCanvas.height + 10) {
+          f.y = -10;
+          f.x = Math.random() * snowCanvas.width;
+        }
+        if (f.x > snowCanvas.width + 10) f.x = -10;
+        if (f.x < -10) f.x = snowCanvas.width + 10;
+
+        snowCtx.beginPath();
+        snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        snowCtx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+        snowCtx.fill();
+      }
+
+      burstCtx.clearRect(0, 0, burstCanvas.width, burstCanvas.height);
+      for (let i = burstParticles.length - 1; i >= 0; i--) {
+        const p = burstParticles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.vx *= 0.99;
+        p.alpha -= p.decay;
+
+        if (p.alpha <= 0 || p.y > burstCanvas.height + 20) {
+          burstParticles.splice(i, 1);
+          continue;
+        }
+
+        burstCtx.save();
+        burstCtx.globalAlpha = p.alpha;
+        if (p.glow) {
+          burstCtx.shadowColor = '#facc15';
+          burstCtx.shadowBlur = 12;
+        }
+        burstCtx.beginPath();
+        burstCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        burstCtx.fillStyle = p.color;
+        burstCtx.fill();
+        burstCtx.restore();
+      }
+
+      requestAnimationFrame(animateParticles);
+    }
+
+    /* =========================================================================
+       REPRODUCTOR DE MÚSICA (MP3 LOCAL O YOUTUBE)
+       ========================================================================= */
+    function extractYoutubeId(url) {
+      if (!url) return 'Go-jJlGd1so';
+      const trimmed = url.trim();
+      if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+      const match = trimmed.match(/(?:v=|youtu\.be\/|embed\/)([a-zA-Z0-9_-]{11})/);
+      return match ? match[1] : 'Go-jJlGd1so';
+    }
+
+    function updatePlayBtnLabel(isPlaying) {
+      playMusicBtn.textContent = isPlaying ? '⏸ Pausar' : '▶ Reproducir';
+    }
+
+    function openAndPlayMusic(autoTrigger = false) {
+      musicPlayerBox.classList.remove('hidden');
+
+      if (localAudioObjectUrl) {
+        localAudioContainer.classList.remove('hidden');
+        youtubeContainer.classList.add('hidden');
+        localAudio.play().then(() => {
+          updatePlayBtnLabel(true);
+        }).catch(() => {
+          if (autoTrigger) {
+            showToast('♫ Toca "Reproducir" para escuchar Siempre juntos tesoro mío');
+          }
+        });
+      } else {
+        localAudioContainer.classList.add('hidden');
+        youtubeContainer.classList.remove('hidden');
+        const videoId = extractYoutubeId(letterData.youtubeUrl);
+        const embedUrl = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+        if (ytIframe.src !== embedUrl) {
+          ytIframe.src = embedUrl;
+        }
+        updatePlayBtnLabel(true);
+      }
+    }
+
+    localAudio.addEventListener('play', () => updatePlayBtnLabel(true));
+    localAudio.addEventListener('pause', () => updatePlayBtnLabel(false));
+
+    playMusicBtn.addEventListener('click', () => {
+      if (localAudioObjectUrl && !localAudio.paused) {
+        localAudio.pause();
+        updatePlayBtnLabel(false);
+        return;
+      }
+      if (musicPlayerBox.classList.contains('hidden')) {
+        openAndPlayMusic(false);
+      } else if (localAudioObjectUrl) {
+        localAudio.play().catch(() => {});
+      } else {
+        musicPlayerBox.classList.add('hidden');
+        updatePlayBtnLabel(false);
+      }
+    });
+
+    hidePlayerBtn.addEventListener('click', () => {
+      musicPlayerBox.classList.add('hidden');
+    });
+
+    /* =========================================================================
+       INTERACCIÓN DEL SOBRE ROJO
+       ========================================================================= */
+    function openEnvelope() {
+      if (isEnvelopeOpen) {
+        letterModal.classList.add('visible');
+        return;
+      }
+      isEnvelopeOpen = true;
+      envelopeEl.classList.add('opened');
+      guideText.style.opacity = '0';
+
+      setTimeout(() => {
+        triggerEnvelopeBurst();
+      }, 280);
+
+      if (localAudioObjectUrl) {
+        openAndPlayMusic(true);
+      } else {
+        showToast('♫ Dale play a "Siempre juntos tesoro mío" abajo mientras lees');
+      }
+
+      setTimeout(() => {
+        letterModal.classList.add('visible');
+      }, 950);
+    }
+
+    function closeEnvelope() {
+      letterModal.classList.remove('visible');
+      setTimeout(() => {
+        envelopeEl.classList.remove('opened');
+        guideText.style.opacity = '1';
+        isEnvelopeOpen = false;
+      }, 350);
+    }
+
+    envelopeEl.addEventListener('click', openEnvelope);
+    envelopeEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openEnvelope();
+      }
+    });
+
+    closeLetterBtn.addEventListener('click', closeEnvelope);
+    letterModal.addEventListener('click', (e) => {
+      if (e.target === letterModal) closeEnvelope();
+    });
+
+    /* =========================================================================
+       EDITOR DE LA CARTA
+       ========================================================================= */
+    function updateCharCount() {
+      charCount.textContent = `${inputBody.value.length.toLocaleString('es-AR')} caracteres`;
+    }
+
+    openEditorBtn.addEventListener('click', () => {
+      inputRecipient.value = letterData.recipient;
+      inputBody.value = letterData.body;
+      inputSignature.value = letterData.signature;
+      inputYoutube.value = letterData.youtubeUrl;
+      updateCharCount();
+      editorModal.classList.add('visible');
+    });
+
+    function closeEditor() {
+      editorModal.classList.remove('visible');
+    }
+
+    closeEditorBtn.addEventListener('click', closeEditor);
+    editorModal.addEventListener('click', (e) => {
+      if (e.target === editorModal) closeEditor();
+    });
+
+    inputBody.addEventListener('input', () => {
+      updateCharCount();
+      letterData.body = inputBody.value;
+      saveLetterData();
+      renderLetterContent();
+    });
+
+    inputAudioFile.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (localAudioObjectUrl) {
+        URL.revokeObjectURL(localAudioObjectUrl);
+      }
+      localAudioObjectUrl = URL.createObjectURL(file);
+      localAudio.src = localAudioObjectUrl;
+      showToast('♫ Audio MP3 cargado listo para sonar al abrir el sobre');
+    });
+
+    saveEditorBtn.addEventListener('click', () => {
+      letterData.recipient = inputRecipient.value.trim() || 'Nuestros corazones están unidos';
+      letterData.body = inputBody.value;
+      letterData.signature = inputSignature.value.trim() || 'Con todo mi amor';
+      letterData.youtubeUrl = inputYoutube.value.trim() || DEFAULT_YT_URL;
+
+      saveLetterData();
+      renderLetterContent();
+      closeEditor();
+      showToast('✨ Tu carta ha sido guardada');
+    });
+
+    /* =========================================================================
+       INICIALIZACIÓN
+       ========================================================================= */
+    window.addEventListener('resize', () => {
+      resizeCanvases();
+      createFestiveDecorations();
+    });
+
+    window.addEventListener('load', () => {
+      renderLetterContent();
+      resizeCanvases();
+      createFestiveDecorations();
+      initSnow();
+      requestAnimationFrame(animateParticles);
+    });
+  </script>
+</body>
+</html>
